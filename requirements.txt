@@ -4,3 +4,9 @@ requests
 pandas
 openai
 gunicorn
+Flask
+gunicorn
+openai
+pandas
+python-dotenv
+requests
