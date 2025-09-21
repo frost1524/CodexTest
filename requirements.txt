@@ -4,9 +4,11 @@ requests
 pandas
 openai
 gunicorn
+waitress
 Flask
 gunicorn
 openai
 pandas
 python-dotenv
 requests
+waitress

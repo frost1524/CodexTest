@@ -25,7 +25,7 @@ author = "agent"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "python -m backend.app"
+args = "python wsgi.py"
 waitForPort = 5000
 
 [workflows.workflow.metadata]
@@ -35,6 +35,10 @@ outputType = "webview"
 localPort = 5000
 externalPort = 80
 
+[[ports]]
+localPort = 33443
+externalPort = 3000
+
 [deployment]
-deploymentTarget = "vm"
-run = ["python", "-m", "backend.app"]
+deploymentTarget = "autoscale"
+run = ["python", "wsgi.py"]

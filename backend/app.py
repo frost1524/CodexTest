@@ -6,7 +6,6 @@ import re
 import threading
 import uuid
 from copy import deepcopy
-from functools import lru_cache
 from typing import Dict, Optional
 
 from flask import Flask, jsonify, request
@@ -25,9 +24,18 @@ _JOBS: Dict[str, Dict] = {}
 _JOBS_LOCK = threading.Lock()
 
 
-@lru_cache(maxsize=1)
+# Simple lazy initialization without expensive caching
+_AGENT_INSTANCE: Optional[EmailAnalysisAgent] = None
+_AGENT_LOCK = threading.Lock()
+
+
 def _get_agent() -> EmailAnalysisAgent:
-    return EmailAnalysisAgent()
+    global _AGENT_INSTANCE
+    if _AGENT_INSTANCE is None:
+        with _AGENT_LOCK:
+            if _AGENT_INSTANCE is None:
+                _AGENT_INSTANCE = EmailAnalysisAgent()
+    return _AGENT_INSTANCE
 
 
 def _agent() -> EmailAnalysisAgent:
@@ -203,10 +211,23 @@ def job_status(job_id: str) -> tuple:
     return jsonify(snapshot)
 
 
+@app.route("/health")
+def health_check():
+    """Fast health check endpoint for deployment monitoring"""
+    return jsonify({"status": "healthy", "service": "email-analysis"}), 200
+
+
 @app.route("/")
 def index() -> str:
     return app.send_static_file("index.html")
 
 
+def create_app():
+    """Application factory for production deployment"""
+    return app
+
+
 if __name__ == "__main__":  # pragma: no cover - manual execution path
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=True)
+    # For development only
+    debug_mode = os.environ.get("FLASK_DEBUG", "false").lower() in ["true", "1", "yes"]
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=debug_mode)

@@ -57,9 +57,9 @@ class Settings:
                 "Missing required configuration keys: " + ", ".join(missing_keys)
             )
         return cls(
-            gmail_client_id=gmail_client_id,
-            gmail_client_secret=gmail_client_secret,
-            gmail_refresh_token=gmail_refresh_token,
-            openai_api_key=openai_api_key,
-            openai_model=openai_model,
+            gmail_client_id=gmail_client_id or "",
+            gmail_client_secret=gmail_client_secret or "",
+            gmail_refresh_token=gmail_refresh_token or "",
+            openai_api_key=openai_api_key or "",
+            openai_model=openai_model or "gpt-4o-mini",
         )
