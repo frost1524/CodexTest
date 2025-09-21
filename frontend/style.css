@@ -467,3 +467,66 @@ body {
         text-align: left;
     }
 }
+
+/* Progress Bar Styles */
+.progress-bar-container {
+    margin: 16px 0 20px 0;
+    padding: 0;
+}
+
+.progress-bar-wrapper {
+    position: relative;
+    width: 100%;
+    height: 24px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 8px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3b82f6, #1d4ed8, #2563eb);
+    border-radius: 12px;
+    transition: width 0.3s ease;
+    position: relative;
+    animation: progressShimmer 2s infinite;
+}
+
+@keyframes progressShimmer {
+    0% { background: linear-gradient(90deg, #3b82f6, #1d4ed8, #2563eb); }
+    50% { background: linear-gradient(90deg, #2563eb, #3b82f6, #1d4ed8); }
+    100% { background: linear-gradient(90deg, #3b82f6, #1d4ed8, #2563eb); }
+}
+
+.progress-percentage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+.progress-bar-text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    margin: 0;
+    font-weight: 500;
+}
+
+.progress-bar-text.completed {
+    color: #10b981;
+}
+
+.progress-bar-text.waiting {
+    color: #f59e0b;
+    font-style: italic;
+}
+

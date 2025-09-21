@@ -1,4 +1,71 @@
 const DEFAULT_SUBJECT = "dashboard_test : Todays result";
+// Progress Bar Variables
+const progressBarContainer = document.getElementById("progress-bar-container");
+const progressBarFill = document.getElementById("progress-bar-fill");
+const progressPercentage = document.getElementById("progress-percentage");
+const progressBarText = document.getElementById("progress-bar-text");
+
+let progressTimer = null;
+let progressStartTime = null;
+const PROGRESS_DURATION_MS = 2 * 60 * 1000; // 2 minutes
+const PROGRESS_UPDATE_INTERVAL_MS = 100; // Update every 100ms for smooth animation
+
+function startProgressBar() {
+    if (progressTimer) {
+        clearInterval(progressTimer);
+    }
+    
+    progressStartTime = Date.now();
+    progressBarContainer.classList.remove("hidden");
+    
+    // Reset progress bar
+    progressBarFill.style.width = "0%";
+    progressPercentage.textContent = "0%";
+    progressBarText.textContent = "Analysis in progress...";
+    progressBarText.className = "progress-bar-text";
+    
+    progressTimer = setInterval(updateProgressBar, PROGRESS_UPDATE_INTERVAL_MS);
+}
+
+function updateProgressBar() {
+    if (!progressStartTime) return;
+    
+    const elapsed = Date.now() - progressStartTime;
+    const progressPercent = Math.min((elapsed / PROGRESS_DURATION_MS) * 100, 100);
+    
+    progressBarFill.style.width = progressPercent + "%";
+    progressPercentage.textContent = Math.round(progressPercent) + "%";
+    
+    if (progressPercent >= 100) {
+        clearInterval(progressTimer);
+        progressTimer = null;
+        progressBarText.textContent = "Few more seconds...";
+        progressBarText.className = "progress-bar-text waiting";
+    }
+}
+
+function stopProgressBar(completed = false) {
+    if (progressTimer) {
+        clearInterval(progressTimer);
+        progressTimer = null;
+    }
+    
+    if (completed) {
+        progressBarFill.style.width = "100%";
+        progressPercentage.textContent = "100%";
+        progressBarText.textContent = "Analysis completed!";
+        progressBarText.className = "progress-bar-text completed";
+        
+        // Hide the progress bar after a short delay
+        setTimeout(() => {
+            progressBarContainer.classList.add("hidden");
+        }, 2000);
+    } else {
+        progressBarContainer.classList.add("hidden");
+    }
+    
+    progressStartTime = null;
+}
 const POLL_INTERVAL_MS = 1200;
 
 const runBtn = document.getElementById("run-btn");
@@ -13,6 +80,10 @@ const emailRecipient = document.getElementById("email-recipient");
 const progressSection = document.getElementById("progress-section");
 const progressList = document.getElementById("progress-steps");
 const progressNote = document.getElementById("progress-note");
+const progressBarContainer = document.getElementById("progress-bar-container");
+const progressBarFill = document.getElementById("progress-bar-fill");
+const progressPercentage = document.getElementById("progress-percentage");
+const progressBarText = document.getElementById("progress-bar-text");
 
 const emailSection = document.getElementById("email-section");
 const previewSection = document.getElementById("preview-section");
@@ -40,6 +111,7 @@ runBtn.addEventListener("click", async () => {
     try {
         const job = await startJob(subjectInput.value.trim());
         updateSummary(job, true);
+        startProgressBar();
         renderProgress(job.steps);
         const token = { aborted: false };
         activePollToken = token;
@@ -52,6 +124,7 @@ runBtn.addEventListener("click", async () => {
 });
 
 function cancelActivePoll() {
+    stopProgressBar();
     if (activePollToken) {
         activePollToken.aborted = true;
         activePollToken = null;
@@ -81,6 +154,7 @@ async function pollJob(initialJob, token) {
         previewRendered = previewRendered || Boolean(job.result && job.result.analysis);
 
         if (job.status === "completed" || job.status === "error") {
+        stopProgressBar(job.status === "completed");
             break;
         }
         await delay(POLL_INTERVAL_MS);
@@ -105,6 +179,7 @@ function applyJobState(job, flags = {}) {
     }
 
     if (job.status === "completed" || job.status === "error") {
+        stopProgressBar(job.status === "completed");
         const result = job.result || {};
         handleResult(job, result);
         activePollToken = null;
