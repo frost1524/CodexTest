@@ -1,9 +1,5 @@
 const DEFAULT_SUBJECT = "dashboard_test : Todays result";
 // Progress Bar Variables
-const progressBarContainer = document.getElementById("progress-bar-container");
-const progressBarFill = document.getElementById("progress-bar-fill");
-const progressPercentage = document.getElementById("progress-percentage");
-const progressBarText = document.getElementById("progress-bar-text");
 
 let progressTimer = null;
 let progressStartTime = null;
@@ -80,10 +76,6 @@ const emailRecipient = document.getElementById("email-recipient");
 const progressSection = document.getElementById("progress-section");
 const progressList = document.getElementById("progress-steps");
 const progressNote = document.getElementById("progress-note");
-const progressBarContainer = document.getElementById("progress-bar-container");
-const progressBarFill = document.getElementById("progress-bar-fill");
-const progressPercentage = document.getElementById("progress-percentage");
-const progressBarText = document.getElementById("progress-bar-text");
 
 const emailSection = document.getElementById("email-section");
 const previewSection = document.getElementById("preview-section");
