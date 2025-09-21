@@ -61,5 +61,5 @@ class Settings:
             gmail_client_secret=gmail_client_secret or "",
             gmail_refresh_token=gmail_refresh_token or "",
             openai_api_key=openai_api_key or "",
-            openai_model=openai_model or "gpt-4o-mini",
+            openai_model=openai_model or "gpt-5-mini",
         )
