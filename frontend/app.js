@@ -1,4 +1,10 @@
 const DEFAULT_SUBJECT = "dashboard_test : Todays result";
+
+// Progress Bar Elements
+const progressBarContainer = document.getElementById("progress-bar-container");
+const progressBarFill = document.getElementById("progress-bar-fill");
+const progressPercentage = document.getElementById("progress-percentage");
+const progressBarText = document.getElementById("progress-bar-text");
 // Progress Bar Variables
 
 let progressTimer = null;
