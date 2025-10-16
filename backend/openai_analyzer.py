@@ -54,7 +54,7 @@ class OpenAIAnalyzer:
 
     def _build_preview(self, csv_bytes: bytes) -> DataPreview:
         df = pd.read_csv(BytesIO(csv_bytes))
-        head_df = df.head(5)
+        head_df = df
         clean_head = head_df.where(pd.notnull(head_df), None)
         head_records = clean_head.to_dict(orient="records")
         return DataPreview(
@@ -82,12 +82,12 @@ class OpenAIAnalyzer:
             f"Email subject: {subject}\n"
             f"Email body:\n{body}\n\n"
             "The attached CSV contains the detailed metrics. Use the code interpreter tool to: \n"
-            f"CSV preview (first 5 rows; shape={preview.shape}): {preview.head}\n"
+            f"CSV preview (all {preview.shape[0]} rows; shape={preview.shape}): {preview.head}\n"
             "1. Load the CSV that accompanies this request.\n"
             "2. Produce a concise summary of key insights (growth/decline, anomalies).\n"
             "3. Highlight any metrics that require attention.\n"
-            "4. Suggest one next action.\n"
-            "Output should be markdown bullets."
+            "4. Under the exact header '- Suggested Action', provide one specific next action.\n"
+            "Output should be markdown bullets. IMPORTANT: The action section MUST use the exact header '- Suggested Action' (not 'Next Action', 'Recommendation', or any other variation)."
         )
 
 

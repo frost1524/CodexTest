@@ -345,7 +345,7 @@ function buildAnalysisHtml(sections) {
         <div class="analysis-grid">
             ${sections
                 .map((section) => {
-                    const className = section.title.toLowerCase().includes("action")
+                    const className = section.title.toLowerCase().includes("suggested action") || section.title.toLowerCase().includes("next action")
                         ? "analysis-card accent"
                         : "analysis-card";
                     const items = section.items
