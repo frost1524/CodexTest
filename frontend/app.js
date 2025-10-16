@@ -29,6 +29,14 @@ const analysisText = document.getElementById("analysis-text");
 
 subjectInput.value = DEFAULT_SUBJECT;
 
+const gptProgressContainer = document.getElementById("gpt-progress");
+const gptProgressFill = document.getElementById("gpt-progress-fill");
+const gptProgressTime = document.getElementById("gpt-progress-time");
+
+let gptProgressInterval = null;
+let gptProgressStartTime = null;
+const GPT_PROGRESS_DURATION = 120000;
+
 let activePollToken = null;
 
 runBtn.addEventListener("click", async () => {
@@ -159,6 +167,7 @@ function hideSections() {
         section.classList.add("hidden");
     });
     statusBanner.classList.add("hidden");
+    stopGPTProgressBar();
     emailRecipient.textContent = "—";
     progressList.innerHTML = "";
     progressNote.classList.add("hidden");
@@ -216,6 +225,10 @@ function renderProgress(steps = []) {
 
         if (step.id === "analyze" && status === "in_progress") {
             highlightNote = true;
+            startGPTProgressBar();
+        }
+        if (step.id === "analyze" && (status === "completed" || status === "failed")) {
+            stopGPTProgressBar();
         }
     });
 
@@ -406,4 +419,40 @@ function escapeHtml(str) {
 
 function delay(ms) {
     return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function startGPTProgressBar() {
+    if (gptProgressInterval) {
+        clearInterval(gptProgressInterval);
+    }
+    
+    gptProgressContainer.classList.remove("hidden");
+    gptProgressStartTime = Date.now();
+    
+    gptProgressInterval = setInterval(() => {
+        const elapsed = Date.now() - gptProgressStartTime;
+        const progress = Math.min((elapsed / GPT_PROGRESS_DURATION) * 100, 100);
+        const remainingSeconds = Math.max(0, Math.ceil((GPT_PROGRESS_DURATION - elapsed) / 1000));
+        
+        gptProgressFill.style.width = progress + "%";
+        
+        const minutes = Math.floor(remainingSeconds / 60);
+        const seconds = remainingSeconds % 60;
+        gptProgressTime.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        
+        if (progress >= 100) {
+            clearInterval(gptProgressInterval);
+            gptProgressInterval = null;
+        }
+    }, 100);
+}
+
+function stopGPTProgressBar() {
+    if (gptProgressInterval) {
+        clearInterval(gptProgressInterval);
+        gptProgressInterval = null;
+    }
+    gptProgressContainer.classList.add("hidden");
+    gptProgressFill.style.width = "0%";
+    gptProgressTime.textContent = "2:00";
 }

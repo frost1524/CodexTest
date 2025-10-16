@@ -48,6 +48,15 @@
             <h2>Progress</h2>
             <ul id="progress-steps" class="progress-list"></ul>
             <p id="progress-note" class="progress-note hidden">OpenAI analysis typically takes around 2 minutes. Sit tight while the Python code interpreter processes the CSV.</p>
+            <div id="gpt-progress" class="gpt-progress-container hidden">
+                <div class="gpt-progress-label">
+                    <span>GPT Analysis in Progress...</span>
+                    <span class="gpt-progress-time" id="gpt-progress-time">2:00</span>
+                </div>
+                <div class="gpt-progress-bar">
+                    <div class="gpt-progress-fill" id="gpt-progress-fill" style="width: 0%"></div>
+                </div>
+            </div>
         </section>
 
         <section id="email-section" class="card hidden fade-in">
