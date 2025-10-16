@@ -1,4 +1,4 @@
-const DEFAULT_SUBJECT = "dashboard_test : Todays result";
+const DEFAULT_SUBJECT = "Uber - Daily Metrics Report - 2025-10-16";
 const POLL_INTERVAL_MS = 1200;
 
 const runBtn = document.getElementById("run-btn");
