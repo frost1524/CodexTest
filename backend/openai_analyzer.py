@@ -54,8 +54,7 @@ class OpenAIAnalyzer:
 
     def _build_preview(self, csv_bytes: bytes) -> DataPreview:
         df = pd.read_csv(BytesIO(csv_bytes))
-        head_df = df.head(5)
-        clean_head = head_df.where(pd.notnull(head_df), None)
+        clean_head = df.where(pd.notnull(df), None)
         head_records = clean_head.to_dict(orient="records")
         return DataPreview(
             filename="dashboard_data.csv",
