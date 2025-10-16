@@ -34,6 +34,7 @@ const gptProgressFill = document.getElementById("gpt-progress-fill");
 const gptProgressTime = document.getElementById("gpt-progress-time");
 
 let gptProgressInterval = null;
+let gptProgressRunning = false;
 let gptProgressStartTime = null;
 const GPT_PROGRESS_DURATION = 120000;
 
@@ -422,10 +423,15 @@ function delay(ms) {
 }
 
 function startGPTProgressBar() {
+    if (gptProgressRunning) {
+        return;
+    }
+    
     if (gptProgressInterval) {
         clearInterval(gptProgressInterval);
     }
     
+    gptProgressRunning = true;
     gptProgressContainer.classList.remove("hidden");
     gptProgressStartTime = Date.now();
     
@@ -448,6 +454,7 @@ function startGPTProgressBar() {
 }
 
 function stopGPTProgressBar() {
+    gptProgressRunning = false;
     if (gptProgressInterval) {
         clearInterval(gptProgressInterval);
         gptProgressInterval = null;
