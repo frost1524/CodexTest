@@ -16,7 +16,7 @@ logging.basicConfig(level=logging.INFO)
 
 app = Flask(__name__, static_folder="../frontend", static_url_path="")
 
-DEFAULT_SUBJECT = "dashboard_test : Todays result"
+DEFAULT_SUBJECT = "Uber - Daily Metrics Report - 2025-10-16"
 DEFAULT_QUERY = f'subject:"{DEFAULT_SUBJECT}" has:attachment filename:csv'
 _SUBJECT_PATTERN = re.compile(r'subject:"(?P<subject>[^\"]+)"', re.IGNORECASE)
 
