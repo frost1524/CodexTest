@@ -330,7 +330,8 @@ body {
     margin-top: 18px;
     border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    overflow: hidden;
+    overflow: auto;
+    max-height: 400px;
 }
 
 #preview-table {
@@ -342,6 +343,9 @@ body {
 
 #preview-table thead {
     background: rgba(26, 26, 26, 0.9);
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 #preview-table th,
@@ -349,6 +353,8 @@ body {
     padding: 12px 14px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     text-align: left;
+    min-width: 120px;
+    white-space: nowrap;
 }
 
 #preview-table tr:last-child td {
